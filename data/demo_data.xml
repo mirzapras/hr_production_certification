@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="base.main_company" model="res.company">
+            <field name="name">PT Teka P&amp;T International</field>
+        </record>
+        <record id="base.main_partner" model="res.partner">
+            <field name="name">PT Teka P&amp;T International</field>
+            <field name="street">JL Mega Kuningan, Kawasan Mega Kuningan</field>
+            <field name="street2">Kantor Taman A9 Unit B, RT.5/RW.2, RT.8/RW.3</field>
+            <field name="city">Jakarta Selatan</field>
+            <field name="zip">12950</field>
+            <field name="country_id" ref="base.id"/>
+        </record>
+
+        <record id="user_hr_manager" model="res.users">
+            <field name="name">Rina Wulandari</field>
+            <field name="login">rina</field>
+            <field name="password">rina</field>
+            <field name="groups_id" eval="[(6, 0, [
+                ref('base.group_user'),
+                ref('hr.group_hr_manager'),
+                ref('mrp.group_mrp_manager'),
+            ])]"/>
+        </record>
+
+        <record id="user_staff" model="res.users">
+            <field name="name">Budi Santoso</field>
+            <field name="login">budi</field>
+            <field name="password">budi</field>
+            <field name="groups_id" eval="[(6, 0, [
+                ref('base.group_user'),
+                ref('mrp.group_mrp_user'),
+            ])]"/>
+        </record>
+
+        <record id="employee_rina" model="hr.employee">
+            <field name="name">Rina Wulandari</field>
+            <field name="user_id" ref="user_hr_manager"/>
+            <field name="job_title">HR Manager</field>
+        </record>
+
+        <record id="employee_budi" model="hr.employee">
+            <field name="name">Budi Santoso</field>
+            <field name="user_id" ref="user_staff"/>
+            <field name="job_title">Operator Produksi</field>
+        </record>
+
+    </data>
+</odoo>

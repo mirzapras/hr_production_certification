@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mrp_production_form_inherit_certification" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.certification</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="workcenter_id"/>
+                <field name="employee_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

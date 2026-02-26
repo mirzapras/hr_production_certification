@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Menggunakan group hr.group_hr_manager yang sudah ada -->
+        <!-- Record rule untuk user biasa: hanya read -->
+    </data>
+</odoo>
